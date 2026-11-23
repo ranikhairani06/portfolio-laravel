@@ -2,12 +2,12 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Builder;
-use Illuminate\Database\Eloquent\SoftDeletes;
-use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
+use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\SoftDeletes;
 
 class Project extends Model
 {
@@ -15,10 +15,16 @@ class Project extends Model
 
     protected $fillable = [
         'title',
+        'slug',
+        'short_description',
         'description',
         'thumbnail',
         'status',
         'category_id',
+        'project_date',
+        'is_featured',
+        'project_url',
+        'repository_url',
     ];
 
     // Scope untuk mengambil project yang sudah dipublikasikan
@@ -45,5 +51,10 @@ class Project extends Model
     {
         return $this->belongsToMany(Skill::class)
             ->withTimestamps();
+    }
+
+    public function technologies(): BelongsToMany
+    {
+        return $this->belongsToMany(Technology::class);
     }
 }

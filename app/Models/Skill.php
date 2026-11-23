@@ -9,6 +9,7 @@ class Skill extends Model
 {
     protected $fillable = [
         'name',
+        'slug',
     ];
 
     public function projects(): BelongsToMany

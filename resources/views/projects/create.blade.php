@@ -28,6 +28,23 @@
                 <small style="color: red;">{{ $message }}</small>
             @enderror
         </div>
+        {{-- Short Description Project --}}
+        <div style="margin-bottom: 20px;">
+            <label for="short_description" style="display: block; margin-bottom: 8px;">
+                Deskripsi Singkat Project
+            </label>
+
+            <textarea
+                id="short_description"
+                name="short_description"
+                rows="3"
+                style="width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 8px;"
+            >{{ old('short_description') }}</textarea>
+
+            @error('short_description')
+                <small style="color: red;">{{ $message }}</small>
+            @enderror
+        </div>
 
         {{-- Deskripsi Project --}}
         <div style="margin-bottom: 20px;">
@@ -44,6 +61,102 @@
             >{{ old('description') }}</textarea>
 
             @error('description')
+                <small style="color: red;">{{ $message }}</small>
+            @enderror
+        </div>
+        {{-- Tanggal Project --}}
+        <div style="margin-bottom: 20px;">
+            <label for="project_date" style="display: block; margin-bottom: 8px;">
+                Tanggal Project
+            </label>
+
+            <input
+                type="date"
+                id="project_date"
+                name="project_date"
+                value="{{ old('project_date') }}"
+                style="width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 8px;"
+            >
+
+            @error('project_date')
+                <small style="color: red;">{{ $message }}</small>
+            @enderror
+        </div>
+        {{-- Status Project --}}
+        <div style="margin-bottom: 20px;">
+            <label for="status" style="display: block; margin-bottom: 8px;">
+                Status Project
+            </label>
+
+            <select
+                id="status"
+                name="status"
+                style="width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 8px;"
+            >
+                <option value="draft" {{ old('status', 'draft') == 'draft' ? 'selected' : '' }}>
+                    Draft
+                </option>
+
+                <option value="published" {{ old('status') == 'published' ? 'selected' : '' }}>
+                    Published
+                </option>
+            </select>
+
+            @error('status')
+                <small style="color: red;">{{ $message }}</small>
+            @enderror
+        </div>
+        {{-- Featured Project --}}
+        <div style="margin-bottom: 20px;">
+            <label style="display: flex; align-items: center; gap: 8px;">
+                <input
+                    type="checkbox"
+                    name="is_featured"
+                    value="1"
+                    {{ old('is_featured') ? 'checked' : '' }}
+                >
+                Jadikan project unggulan (Featured)
+            </label>
+
+            @error('is_featured')
+                <small style="color: red;">{{ $message }}</small>
+            @enderror
+        </div>
+        {{-- URL Project --}}
+        <div style="margin-bottom: 20px;">
+            <label for="project_url" style="display: block; margin-bottom: 8px;">
+                URL Project
+            </label>
+
+            <input
+                type="url"
+                id="project_url"
+                name="project_url"
+                value="{{ old('project_url') }}"
+                placeholder="https://contoh.com"
+                style="width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 8px;"
+            >
+
+            @error('project_url')
+                <small style="color: red;">{{ $message }}</small>
+            @enderror
+        </div>
+        {{-- Repository URL --}}
+        <div style="margin-bottom: 20px;">
+            <label for="repository_url" style="display: block; margin-bottom: 8px;">
+                Repository URL (GitHub)
+            </label>
+
+            <input
+                type="url"
+                id="repository_url"
+                name="repository_url"
+                value="{{ old('repository_url') }}"
+                placeholder="https://github.com/username/project"
+                style="width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 8px;"
+            >
+
+            @error('repository_url')
                 <small style="color: red;">{{ $message }}</small>
             @enderror
         </div>
@@ -104,6 +217,37 @@
             @enderror
 
             @error('skills.*')
+                <small style="color: red;">{{ $message }}</small>
+            @enderror
+        </div>
+        {{-- Technology Project --}}
+        <div style="margin-bottom: 20px;">
+            <label style="display: block; margin-bottom: 12px;">
+                Technology yang Digunakan
+            </label>
+
+            <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px;">
+
+                @foreach ($technologies as $technology)
+                    <label style="display: flex; align-items: center; gap: 8px;">
+                        <input
+                            type="checkbox"
+                            name="technologies[]"
+                            value="{{ $technology->id }}"
+                            {{ in_array($technology->id, old('technologies', [])) ? 'checked' : '' }}
+                        >
+
+                        {{ $technology->name }}
+                    </label>
+                @endforeach
+
+            </div>
+
+            @error('technologies')
+                <small style="color: red;">{{ $message }}</small>
+            @enderror
+
+            @error('technologies.*')
                 <small style="color: red;">{{ $message }}</small>
             @enderror
         </div>

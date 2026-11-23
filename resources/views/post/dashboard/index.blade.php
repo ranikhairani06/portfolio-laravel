@@ -227,6 +227,18 @@
         />
 
         <x-stat-card
+            title="Total Messages"
+            :value="$totalMessages"
+            description="Seluruh pesan Contact"
+        />
+
+        <x-stat-card
+            title="Unread Messages"
+            :value="$unreadMessages"
+            description="Pesan yang belum dibaca"
+        />
+
+        <x-stat-card
             title="Project Published"
             :value="$publishedProjects"
             description="Project yang sudah dipublikasikan"
@@ -244,6 +256,13 @@
             description="Lima project terbaru"
         />
 
+    </div>
+
+    <div class="dashboard-section">
+        <h2>Messages</h2>
+        <a href="{{ route('post.contacts.index') }}" class="dashboard-link">
+            Kelola pesan Contact
+        </a>
     </div>
 
     {{-- KATEGORI DAN SKILL --}}
@@ -346,7 +365,7 @@
                 </div>
 
                 <a
-                    href="{{ route('projects.show', $project->id) }}"
+                    href="{{ route('projects.show', $project->slug) }}"
                     class="dashboard-link"
                 >
                     Lihat Project →

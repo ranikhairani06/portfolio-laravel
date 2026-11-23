@@ -2,8 +2,9 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\Project;
 use App\Models\Category;
+use App\Models\Contact;
+use App\Models\Project;
 use App\Models\Skill;
 use Illuminate\View\View;
 
@@ -23,6 +24,8 @@ class DashboardController extends Controller
 
         $totalCategories = Category::count();
         $totalSkills = Skill::count();
+        $totalMessages = Contact::count();
+        $unreadMessages = Contact::where('is_read', false)->count();
 
         // Mengambil 5 skill yang paling banyak digunakan
         $topSkills = Skill::withCount('projects')
@@ -40,6 +43,8 @@ class DashboardController extends Controller
             'totalProjects',
             'totalCategories',
             'totalSkills',
+            'totalMessages',
+            'unreadMessages',
             'publishedProjects',
             'draftProjects',
             'categories',

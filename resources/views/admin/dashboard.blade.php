@@ -261,6 +261,16 @@
             </div>
 
             <div class="card action-card">
+                <h3>Messages</h3>
+                <p>
+                    Lihat pesan dari pengunjung dan tandai sebagai sudah dibaca.
+                </p>
+                <a href="{{ route('post.contacts.index') }}">
+                    Kelola Messages
+                </a>
+            </div>
+
+            <div class="card action-card">
                 <h3>Pengaturan Profil</h3>
                 <p>
                     Perbarui informasi nama, email,

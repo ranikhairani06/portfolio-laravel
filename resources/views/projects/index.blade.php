@@ -20,27 +20,92 @@
     </div>
 
     <form action="{{ route('projects.index') }}" method="GET" class="project-search-form">
-        <input
-            type="text"
-            name="search"
-            placeholder="Cari judul project..."
-            value="{{ $search }}"
-        >
 
-        <select name="per_page" onchange="this.form.submit()">
-            <option value="5" {{ $perPage === 5 ? 'selected' : '' }}>5 data</option>
-            <option value="10" {{ $perPage === 10 ? 'selected' : '' }}>10 data</option>
-            <option value="25" {{ $perPage === 25 ? 'selected' : '' }}>25 data</option>
+    {{-- Pencarian --}}
+    <input
+        type="text"
+        name="search"
+        placeholder="Cari judul project..."
+        value="{{ request('search') }}"
+    >
+
+    {{-- Filter kategori --}}
+    <select name="category">
+        <option value="">Semua kategori</option>
+
+        @foreach ($categories as $categoryItem)
+            <option
+                value="{{ $categoryItem->slug }}"
+                {{ request('category') === $categoryItem->slug ? 'selected' : '' }}
+            >
+                {{ $categoryItem->name }}
+            </option>
+        @endforeach
+    </select>
+
+    {{-- Filter technology --}}
+    <select name="technology">
+        <option value="">Semua Technology</option>
+
+        @foreach ($technologies as $tech)
+            <option value="{{ $tech->slug }}"
+                {{ request('technology') == $tech->slug ? 'selected' : '' }}>
+                {{ $tech->name }}
+            </option>
+        @endforeach
+    </select>
+
+    @if ($isAdmin)
+        {{-- Filter status --}}
+        <select name="status">
+            <option value="">Semua Status</option>
+
+            <option value="draft" {{ request('status') == 'draft' ? 'selected' : '' }}>
+                Draft
+            </option>
+
+            <option value="published" {{ request('status') == 'published' ? 'selected' : '' }}>
+                Published
+            </option>
         </select>
+    @endif
 
-        <button type="submit">Cari</button>
+    {{-- Sorting --}}
+    <select name="sort">
+        <option value="terbaru" {{ request('sort', 'terbaru') === 'terbaru' ? 'selected' : '' }}>
+            Terbaru
+        </option>
+        <option value="terlama" {{ request('sort') === 'terlama' ? 'selected' : '' }}>
+            Terlama
+        </option>
+        <option value="tanggal" {{ request('sort') == 'tanggal' ? 'selected' : '' }}>
+            Tanggal Project
+        </option>
+        <option value="az" {{ request('sort') === 'az' ? 'selected' : '' }}>
+            A-Z
+        </option>
+    </select>
 
-        @if ($search !== '')
-            <a href="{{ route('projects.index') }}" class="search-reset">
-                Reset
-            </a>
-        @endif
-    </form>
+    {{-- Jumlah data --}}
+    <select name="per_page">
+        <option value="5" {{ $perPage == 5 ? 'selected' : '' }}>5 data</option>
+        <option value="10" {{ $perPage == 10 ? 'selected' : '' }}>10 data</option>
+        <option value="25" {{ $perPage == 25 ? 'selected' : '' }}>25 data</option>
+    </select>
+
+    <button type="submit">Cari</button>
+
+    @if (request()->hasAny(['search', 'category', 'technology', 'status', 'sort', 'per_page']))
+        <a href="{{ route('projects.index') }}" class="search-reset">
+            Reset
+        </a>
+    @endif
+
+</form>
+
+<p>
+    {{ $projects->total() }} hasil ditemukan
+</p>
 
     @if(count($projects))
 
@@ -76,11 +141,27 @@
                             {{ $project->description }}
                         </p>
 
-                        <a href="{{ route('projects.show', $project->id) }}"
-                           class="project-button">
-                            Lihat Detail →
-                        </a>
+                        {{-- Tombol Detail --}}
+                        <div class="project-actions">
+                        @if (
+                            $project->status === 'published'
+                            || (auth()->check() && auth()->user()->role === 'admin')
+                        )
+                            <a href="{{ route('projects.show', $project->slug) }}"
+                            class="project-button">
+                                Lihat Detail →
+                            </a>
+                        @endif
 
+                        {{-- Tombol Edit khusus Admin --}}
+                        @if (auth()->check() && auth()->user()->role === 'admin')
+                            <a href="{{ route('projects.edit', $project->id) }}"
+                            class="project-button">
+                                Edit Project ✏️
+                            </a>
+                        @endif
+
+                    </div>
                     </div>
 
                 </div>
@@ -151,6 +232,9 @@
             </nav>
         @endif
 
+        @endif
+
+    @if ($isAdmin)
         <div class="add-project">
             <a href="{{ route('projects.create') }}" class="btn-primary">
                 + Tambah Project
@@ -161,12 +245,12 @@
             </a>
         </div>
 
-    @else
+    @endif
 
+    @if (! count($projects))
         <div class="empty-project">
             <p>Belum ada project.</p>
         </div>
-
     @endif
 
 </div>

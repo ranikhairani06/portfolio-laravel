@@ -51,7 +51,20 @@
                     required
                 >
             </div>
+            {{-- SHORT DESCRIPTION --}}
+            <div class="form-group">
+                <label for="short_description">Deskripsi Singkat Project</label>
 
+                <textarea
+                    name="short_description"
+                    id="short_description"
+                    rows="3"
+                >{{ old('short_description', $project->short_description) }}</textarea>
+
+                @error('short_description')
+                    <small style="color: red;">{{ $message }}</small>
+                @enderror
+            </div>
             {{-- DESKRIPSI --}}
             <div class="form-group">
                 <label for="description">Deskripsi Project</label>
@@ -62,7 +75,91 @@
                     required
                 >{{ old('description', $project->description) }}</textarea>
             </div>
+            {{-- TANGGAL PROJECT --}}
+            <div class="form-group">
+                <label for="project_date">Tanggal Project</label>
 
+                <input
+                    type="date"
+                    name="project_date"
+                    id="project_date"
+                    value="{{ old('project_date', $project->project_date ? \Carbon\Carbon::parse($project->project_date)->format('Y-m-d') : '') }}"
+                >
+
+                @error('project_date')
+                    <small style="color: red;">{{ $message }}</small>
+                @enderror
+            </div>
+            {{-- STATUS PROJECT --}}
+            <div class="form-group">
+                <label for="status">Status Project</label>
+
+                <select name="status" id="status">
+                    <option value="draft"
+                        {{ old('status', $project->status) == 'draft' ? 'selected' : '' }}>
+                        Draft
+                    </option>
+
+                    <option value="published"
+                        {{ old('status', $project->status) == 'published' ? 'selected' : '' }}>
+                        Published
+                    </option>
+                </select>
+
+                @error('status')
+                    <small style="color: red;">{{ $message }}</small>
+                @enderror
+            </div>
+
+            {{-- FEATURED PROJECT --}}
+            <div class="form-group">
+                <label>
+                    <input
+                        type="checkbox"
+                        name="is_featured"
+                        value="1"
+                        {{ old('is_featured', $project->is_featured) ? 'checked' : '' }}
+                    >
+                    Jadikan project unggulan (Featured)
+                </label>
+
+                @error('is_featured')
+                    <small style="color: red;">{{ $message }}</small>
+                @enderror
+            </div>
+
+            {{-- URL PROJECT --}}
+            <div class="form-group">
+                <label for="project_url">URL Project</label>
+
+                <input
+                    type="url"
+                    name="project_url"
+                    id="project_url"
+                    value="{{ old('project_url', $project->project_url) }}"
+                    placeholder="https://contoh.com"
+                >
+
+                @error('project_url')
+                    <small style="color: red;">{{ $message }}</small>
+                @enderror
+            </div>
+            {{-- REPOSITORY URL --}}
+            <div class="form-group">
+                <label for="repository_url">Repository URL (GitHub)</label>
+
+                <input
+                    type="url"
+                    name="repository_url"
+                    id="repository_url"
+                    value="{{ old('repository_url', $project->repository_url) }}"
+                    placeholder="https://github.com/username/project"
+                >
+
+                @error('repository_url')
+                    <small style="color: red;">{{ $message }}</small>
+                @enderror
+            </div>
             {{-- KATEGORI --}}
             <div class="form-group">
                 <label for="category_id">Kategori Project</label>
@@ -321,11 +418,39 @@
 
         </div>
 
+        {{-- TECHNOLOGY --}}
+        <div class="form-group">
+            <label>Technology yang Digunakan</label>
+
+            @php
+                $selectedTechnologies = old(
+                    'technologies',
+                    $project->technologies->pluck('id')->toArray()
+                );
+            @endphp
+
+            <div class="skill-selection">
+                @foreach ($technologies as $technology)
+                    <label class="skill-option">
+                        <input
+                            type="checkbox"
+                            name="technologies[]"
+                            form="project-edit-form"
+                            value="{{ $technology->id }}"
+                            {{ in_array($technology->id, $selectedTechnologies) ? 'checked' : '' }}
+                        >
+
+                        <span>{{ $technology->name }}</span>
+                    </label>
+                @endforeach
+            </div>
+        </div>
+
         {{-- TOMBOL AKSI PALING BAWAH --}}
         <div class="final-project-actions">
 
             <a
-                href="{{ route('projects.show', $project->id) }}"
+                href="{{ route('projects.show', $project->slug) }}"
                 class="cancel-button"
             >
                 Batal

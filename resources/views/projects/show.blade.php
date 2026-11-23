@@ -98,30 +98,32 @@
 
         </div>
 
-        {{-- TOMBOL AKSI --}}
-        <div class="project-actions">
+        @if (auth()->user()?->role === 'admin')
+            {{-- TOMBOL AKSI --}}
+            <div class="project-actions">
 
-            <a
-                href="{{ route('projects.edit', $project->id) }}"
-                class="edit-project-button"
-            >
-                Edit Project
-            </a>
+                <a
+                    href="{{ route('projects.edit', $project->id) }}"
+                    class="edit-project-button"
+                >
+                    Edit Project
+                </a>
 
-            <form
-                action="{{ route('projects.destroy', $project->id) }}"
-                method="POST"
-                onsubmit="return confirm('Apakah Anda yakin ingin menghapus project ini?');"
-            >
-                @csrf
-                @method('DELETE')
+                <form
+                    action="{{ route('projects.destroy', $project->id) }}"
+                    method="POST"
+                    onsubmit="return confirm('Apakah Anda yakin ingin menghapus project ini?');"
+                >
+                    @csrf
+                    @method('DELETE')
 
-                <button type="submit" class="delete-project-button">
-                    Hapus Project
-                </button>
-            </form>
+                    <button type="submit" class="delete-project-button">
+                        Hapus Project
+                    </button>
+                </form>
 
-        </div>
+            </div>
+        @endif
 
     </div>
 
