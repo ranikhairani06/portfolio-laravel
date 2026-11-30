@@ -3,15 +3,59 @@
 namespace App\Http\Controllers;
 
 use App\Models\Category;
+use App\Models\Education;
+use App\Models\Experience;
 use App\Models\Project;
 use App\Models\Skill;
 use App\Models\Technology;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 
 class ProjectController extends Controller
 {
+    /**
+     * Menampilkan halaman Home dengan cache project unggulan dan skills.
+     */
+    public function home()
+    {
+        // Cache project unggulan selama 30 menit (1800 detik).
+        $featured = Cache::remember('portfolio.featured', 1800, fn () => Project::with('category')
+            ->where('status', 'published')
+            ->where('is_featured', true)
+            ->latest()
+            ->take(6)
+            ->get());
+
+        // Cache daftar skill selama 1 jam (3600 detik).
+        $skills = Cache::remember('portfolio.skills', 3600, fn () => Skill::orderBy('name')->get());
+
+        return view('home', compact('featured', 'skills'));
+    }
+
+    /**
+     * Menampilkan halaman About dengan cache daftar pengalaman.
+     */
+    public function about()
+    {
+        // Cache daftar pengalaman selama 1 jam (3600 detik).
+        $experiences = Cache::remember('portfolio.experiences', 3600, fn () => Experience::orderBy('sort_order')->get());
+
+        return view('about', compact('experiences'));
+    }
+
+    /**
+     * Menampilkan halaman Education dengan cache riwayat pendidikan.
+     */
+    public function education()
+    {
+        // Cache daftar pendidikan selama 1 jam (3600 detik).
+        $educations = Cache::remember('portfolio.educations', 3600, fn () => Education::orderBy('sort_order')->get());
+
+        return view('education', compact('educations'));
+    }
+
     /**
      * Display a listing of projects.
      */
@@ -84,7 +128,9 @@ class ProjectController extends Controller
 
         $projects = $query->paginate($perPage)->withQueryString();
 
-        $categories = Category::orderBy('name')->get();
+        // Cache daftar kategori untuk dropdown selama 1 jam agar tidak query berulang.
+        $categories = Cache::remember('portfolio.categories', 3600, fn () => Category::orderBy('name')->get());
+
         $technologies = Technology::orderBy('name')->get();
 
         return view('projects.index', compact(
@@ -161,6 +207,9 @@ class ProjectController extends Controller
 
         $project->skills()->sync($selectedSkills);
         $project->technologies()->sync($selectedTechnologies);
+
+        // Hapus cache project unggulan setelah project baru tersimpan.
+        Cache::forget('portfolio.featured');
 
         return redirect()
             ->route('projects.index')
@@ -264,6 +313,9 @@ class ProjectController extends Controller
         $project->skills()->sync($selectedSkills);
         $project->technologies()->sync($selectedTechnologies);
 
+        // Hapus cache project unggulan setelah perubahan project tersimpan.
+        Cache::forget('portfolio.featured');
+
         return redirect()
             ->route('projects.index')
             ->with('success', 'Project berhasil diperbarui.');
@@ -283,6 +335,9 @@ class ProjectController extends Controller
         }
 
         $project->delete();
+
+        // Hapus cache project unggulan setelah project dihapus.
+        Cache::forget('portfolio.featured');
 
         return redirect()
             ->route('projects.index')
@@ -308,6 +363,9 @@ class ProjectController extends Controller
 
         $project->restore();
 
+        // Hapus cache project unggulan setelah project dipulihkan.
+        Cache::forget('portfolio.featured');
+
         return redirect()
             ->route('projects.trash')
             ->with('success', 'Project berhasil dipulihkan.');
@@ -329,6 +387,9 @@ class ProjectController extends Controller
         }
 
         $project->forceDelete();
+
+        // Hapus cache project unggulan setelah project dihapus permanen.
+        Cache::forget('portfolio.featured');
 
         return redirect()
             ->route('projects.trash')

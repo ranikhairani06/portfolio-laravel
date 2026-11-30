@@ -131,6 +131,15 @@ return [
     |
     */
 
-    'serializable_classes' => false,
+    // Daftarkan class koleksi dan model Eloquent yang boleh di-unserialize dari cache.
+    'serializable_classes' => [
+        Illuminate\Database\Eloquent\Collection::class,
+        Illuminate\Support\Collection::class,
+        App\Models\Category::class,
+        App\Models\Project::class,
+        App\Models\Skill::class,
+        App\Models\Experience::class,
+        App\Models\Education::class,
+    ],
 
 ];

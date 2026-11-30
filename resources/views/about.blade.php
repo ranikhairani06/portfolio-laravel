@@ -57,4 +57,44 @@
 
 </section>
 
+{{-- Bagian Pengalaman dari cache portfolio.experiences --}}
+<section class="page">
+
+    <div class="page-header">
+        <h1>My <span class="gradient-text">Pengalaman</span></h1>
+        <p>
+            Pengalaman organisasi, proyek, dan kegiatan yang pernah saya jalani.
+        </p>
+    </div>
+
+    @if ($experiences->isNotEmpty())
+        <div class="timeline">
+            @foreach ($experiences as $experience)
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+
+                    <div class="timeline-card">
+                        @if ($experience->period)
+                            <span>{{ $experience->period }}</span>
+                        @endif
+
+                        <h2>{{ $experience->title }}</h2>
+
+                        <p>{{ $experience->organization }}</p>
+
+                        @if ($experience->description)
+                            <p>{{ $experience->description }}</p>
+                        @endif
+                    </div>
+                </div>
+            @endforeach
+        </div>
+    @else
+        <div class="empty-project">
+            <p>Belum ada pengalaman yang ditambahkan.</p>
+        </div>
+    @endif
+
+</section>
+
 @endsection

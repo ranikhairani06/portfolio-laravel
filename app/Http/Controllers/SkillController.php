@@ -4,6 +4,8 @@ namespace App\Http\Controllers;
 
 use App\Models\Skill;
 use Illuminate\Http\Request;
+// Import facade Cache untuk menghapus cache skill saat data berubah.
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Validation\Rule;
 
 class SkillController extends Controller
@@ -31,6 +33,9 @@ class SkillController extends Controller
         ]);
 
         $skill->update($validated);
+
+        // Hapus cache daftar skill setelah data skill diperbarui.
+        Cache::forget('portfolio.skills');
 
         return redirect()
             ->route('skills.edit', $skill->id)

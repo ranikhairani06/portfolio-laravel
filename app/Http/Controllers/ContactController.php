@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Jobs\SendContactNotification;
 use App\Models\Contact;
 use Illuminate\Http\Request;
 
@@ -21,7 +22,10 @@ class ContactController extends Controller
             'message' => 'required|min:10',
         ]);
 
-        Contact::create($validated);
+        $contact = Contact::create($validated);
+
+        // Kirim notifikasi pesan kontak secara asynchronous melalui queue.
+        SendContactNotification::dispatch($contact);
 
         return redirect()->back()->with(
             'success',

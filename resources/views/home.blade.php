@@ -36,4 +36,64 @@
 
 </section>
 
+{{-- Bagian Project Unggulan dari cache portfolio.featured --}}
+<section class="page">
+
+    <div class="page-header">
+        <h1>Project <span class="gradient-text">Unggulan</span></h1>
+        <p>Beberapa project pilihan terbaik.</p>
+    </div>
+
+    @if ($featured->isNotEmpty())
+        <div class="project-grid">
+            @foreach ($featured as $project)
+                <div class="project-card">
+                    <div class="project-content">
+                        @if ($project->category)
+                            <span class="hero-badge">{{ $project->category?->name }}</span>
+                        @endif
+
+                        <h2>{{ $project->title }}</h2>
+
+                        <p>{{ $project->short_description ?: $project->description }}</p>
+
+                        <div class="project-actions">
+                            <a href="{{ route('projects.show', $project->slug) }}" class="project-button">
+                                Lihat Detail →
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            @endforeach
+        </div>
+    @else
+        <div class="empty-project">
+            <p>Belum ada project unggulan.</p>
+        </div>
+    @endif
+
+</section>
+
+{{-- Bagian Skills dari cache portfolio.skills --}}
+<section class="page">
+
+    <div class="page-header">
+        <h1>My <span class="gradient-text">Skills</span></h1>
+        <p>Keahlian yang saya pelajari dan gunakan.</p>
+    </div>
+
+    @if ($skills->isNotEmpty())
+        <div class="hero-buttons">
+            @foreach ($skills as $skill)
+                <span class="hero-badge">{{ $skill->name }}</span>
+            @endforeach
+        </div>
+    @else
+        <div class="empty-project">
+            <p>Belum ada skill yang ditambahkan.</p>
+        </div>
+    @endif
+
+</section>
+
 @endsection

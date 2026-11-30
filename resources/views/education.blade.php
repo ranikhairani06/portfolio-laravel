@@ -17,63 +17,28 @@
     </div>
 
 
+    {{-- Timeline riwayat pendidikan dari cache portfolio.educations --}}
     <div class="timeline">
 
-        <div class="timeline-item">
+        @foreach ($educations as $education)
+            <div class="timeline-item">
 
-            <div class="timeline-dot"></div>
+                <div class="timeline-dot"></div>
 
-            <div class="timeline-card">
+                <div class="timeline-card">
 
-                <span>Education</span>
+                    <span>{{ $education->label }}</span>
 
-                <h2>SMP</h2>
+                    <h2>{{ $education->level }}</h2>
 
-                <p>
-                    SMPN 1 Barat Magetan
-                </p>
+                    <p>
+                        {{ $education->institution }}
+                    </p>
 
-            </div>
-
-        </div>
-
-
-        <div class="timeline-item">
-
-            <div class="timeline-dot"></div>
-
-            <div class="timeline-card">
-
-                <span>Education</span>
-
-                <h2>SMA / SMK</h2>
-
-                <p>
-                    SMAN 1 Karas Magetan
-                </p>
+                </div>
 
             </div>
-
-        </div>
-
-
-        <div class="timeline-item">
-
-            <div class="timeline-dot"></div>
-
-            <div class="timeline-card">
-
-                <span>Education</span>
-
-                <h2>Universitas</h2>
-
-                <p>
-                    Universitas Gadjah Mada
-                </p>
-
-            </div>
-
-        </div>
+        @endforeach
 
     </div>
 

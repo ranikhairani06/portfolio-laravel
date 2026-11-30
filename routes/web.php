@@ -3,6 +3,8 @@
 use App\Http\Controllers\ContactAdminController;
 use App\Http\Controllers\ContactController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\EducationController;
+use App\Http\Controllers\ExperienceController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\ProjectController;
 use App\Http\Controllers\ProjectGalleryController;
@@ -14,9 +16,11 @@ use Illuminate\Support\Facades\Route;
 // HALAMAN PUBLIK
 // ==================================================
 
-Route::view('/', 'home')->name('home');
-Route::view('/about', 'about')->name('about');
-Route::view('/education', 'education')->name('education');
+// Halaman Home menampilkan project unggulan dan skills yang di-cache.
+Route::get('/', [ProjectController::class, 'home'])->name('home');
+// Halaman About dan Education memuat data experiences dan educations yang di-cache.
+Route::get('/about', [ProjectController::class, 'about'])->name('about');
+Route::get('/education', [ProjectController::class, 'education'])->name('education');
 
 // Daftar project dan detail published tersedia untuk semua pengunjung.
 Route::get('/projects', [ProjectController::class, 'index'])
@@ -67,6 +71,10 @@ Route::middleware(['auth', 'admin'])->group(function () {
     Route::get('/projects/dashboard', [DashboardController::class, 'index'])
         ->name('projects.dashboard');
 
+    // Bersihkan cache portofolio dari dashboard admin
+    Route::post('/projects/dashboard/cache/clear', [DashboardController::class, 'clearCache'])
+        ->name('projects.dashboard.cache.clear');
+
     // Kelola Skill
     Route::get('/skills/{id}/edit', [SkillController::class, 'edit'])
         ->name('skills.edit');
@@ -99,6 +107,13 @@ Route::middleware(['auth', 'admin'])->group(function () {
     // CRUD project
     Route::resource('projects', ProjectController::class)
         ->except(['index', 'show']);
+
+    // CRUD experience dan education untuk admin
+    Route::resource('experiences', ExperienceController::class)
+        ->except(['show']);
+
+    Route::resource('educations', EducationController::class)
+        ->except(['show']);
 
 });
 

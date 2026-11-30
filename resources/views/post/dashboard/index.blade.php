@@ -176,6 +176,50 @@
         margin-top: 5px;
     }
 
+    .dashboard-alert {
+        background: #fff0f6;
+        border: 1px solid #f5c2d9;
+        color: #b82d6b;
+        padding: 14px 18px;
+        border-radius: 14px;
+        margin-bottom: 24px;
+        font-weight: 600;
+    }
+
+    .cache-badge-active {
+        background: #e6f9f0;
+        color: #15803d;
+    }
+
+    .cache-badge-empty {
+        background: #f3f4f6;
+        color: #6b7280;
+    }
+
+    .queue-count-failed {
+        background: #fef2f2;
+        color: #dc2626;
+    }
+
+    .cache-clear-form {
+        margin-top: 18px;
+    }
+
+    .cache-clear-button {
+        background: #e94b91;
+        color: white;
+        border: none;
+        border-radius: 10px;
+        padding: 10px 18px;
+        font-size: 14px;
+        font-weight: 600;
+        cursor: pointer;
+    }
+
+    .cache-clear-button:hover {
+        background: #c92e75;
+    }
+
     @media (max-width: 700px) {
         .dashboard-grid {
             grid-template-columns: 1fr;
@@ -192,6 +236,13 @@
 </style>
 
 <div class="dashboard-page">
+
+    {{-- Pesan notifikasi sukses --}}
+    @if (session('success'))
+        <div class="dashboard-alert">
+            {{ session('success') }}
+        </div>
+    @endif
 
     {{-- HEADING --}}
     <div class="dashboard-heading">
@@ -259,10 +310,75 @@
     </div>
 
     <div class="dashboard-section">
-        <h2>Messages</h2>
-        <a href="{{ route('post.contacts.index') }}" class="dashboard-link">
-            Kelola pesan Contact
-        </a>
+        <h2>Menu Pengelolaan</h2>
+        <div class="skill-actions" style="flex-wrap: wrap; gap: 18px;">
+            <a href="{{ route('post.contacts.index') }}" class="dashboard-link">
+                Kelola pesan Contact
+            </a>
+            {{-- Link ke halaman kelola Experience dan Education --}}
+            <a href="{{ route('experiences.index') }}" class="dashboard-link">
+                Kelola Pengalaman
+            </a>
+            <a href="{{ route('educations.index') }}" class="dashboard-link">
+                Kelola Pendidikan
+            </a>
+        </div>
+    </div>
+
+    {{-- WIDGET STATUS CACHE DAN QUEUE --}}
+    <div class="dashboard-grid">
+
+        {{-- STATUS CACHE --}}
+        <div class="dashboard-section">
+
+            <h2>Status Cache</h2>
+
+            @foreach ($cacheStatuses as $cacheKey => $isCached)
+                <div class="category-item">
+                    <span class="item-name">{{ $cacheKey }}</span>
+
+                    <span class="item-count {{ $isCached ? 'cache-badge-active' : 'cache-badge-empty' }}">
+                        {{ $isCached ? 'Tersimpan' : 'Kosong' }}
+                    </span>
+                </div>
+            @endforeach
+
+            <form
+                action="{{ route('projects.dashboard.cache.clear') }}"
+                method="POST"
+                class="cache-clear-form"
+            >
+                @csrf
+                <button type="submit" class="cache-clear-button">
+                    Bersihkan cache
+                </button>
+            </form>
+
+        </div>
+
+        {{-- STATUS QUEUE --}}
+        <div class="dashboard-section">
+
+            <h2>Status Queue</h2>
+
+            <div class="category-item">
+                <span class="item-name">Job Pending</span>
+
+                <span class="item-count">
+                    {{ $pendingJobs }} Job
+                </span>
+            </div>
+
+            <div class="category-item">
+                <span class="item-name">Job Gagal</span>
+
+                <span class="item-count {{ $failedJobs > 0 ? 'queue-count-failed' : 'cache-badge-empty' }}">
+                    {{ $failedJobs }} Job
+                </span>
+            </div>
+
+        </div>
+
     </div>
 
     {{-- KATEGORI DAN SKILL --}}

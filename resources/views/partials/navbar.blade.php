@@ -28,7 +28,8 @@
             @else
                 <span>Halo, {{ Auth::user()->name }}</span>
                 <a href="{{ route('profile.saya') }}">Profil</a>
-                <a href="{{ route('admin.dashboard') }}">Admin</a>
+                {{-- Arahkan tombol Admin ke dashboard pengelolaan project --}}
+                <a href="{{ route('projects.dashboard') }}">Admin</a>
                 <form method="POST" action="{{ route('logout') }}">
                     @csrf
                     <button class="nav-logout" type="submit">Logout</button>
