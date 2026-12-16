@@ -2,131 +2,116 @@
 
 @section('content')
 
-<div class="project-detail-page">
+<div class="projects-page">
+    <div class="pd-shell">
 
-    <div class="project-detail">
+        <div class="pd-topbar">
+            <a href="{{ route('projects.index') }}" class="pd-back">
+                ← Kembali ke Projects
+            </a>
 
-        {{-- KEMBALI --}}
-        <a href="{{ route('projects.index') }}" class="back-button">
-            ← Kembali ke Projects
-        </a>
+            @if (auth()->user()?->role === 'admin')
+                <div class="pd-admin-actions">
+                    <a href="{{ route('projects.edit', $project->id) }}" class="btn-primary pd-btn-sm">
+                        Edit Project
+                    </a>
 
-        <p class="project-label">PROJECT DETAIL</p>
-
-        {{-- JUDUL --}}
-        <h1>{{ $project->title }}</h1>
-
-        {{-- THUMBNAIL UTAMA --}}
-        @if ($project->thumbnail)
-
-            <div class="project-detail-thumbnail">
-                <img
-                    src="{{ asset('storage/' . $project->thumbnail) }}"
-                    alt="Thumbnail {{ $project->title }}"
-                >
-            </div>
-
-        @else
-
-            <div class="project-detail-thumbnail-placeholder">
-                Belum ada thumbnail
-            </div>
-
-        @endif
-
-        {{-- DESKRIPSI --}}
-        <div class="project-detail-content">
-
-            <h2>Deskripsi</h2>
-
-            <p>
-                {{ $project->description }}
-            </p>
-
-        </div>
-
-        {{-- PROJECT GALLERY --}}
-        <div class="gallery-section">
-
-            <div class="gallery-heading">
-
-                <div>
-                    <p class="gallery-label">PROJECT PHOTOS</p>
-
-                    <h2>Project Gallery</h2>
-
-                    <p class="gallery-description">
-                        Dokumentasi dan hasil dari project ini.
-                    </p>
+                    <form
+                        action="{{ route('projects.destroy', $project->id) }}"
+                        method="POST"
+                        onsubmit="return confirm('Yakin ingin menghapus project ini?');"
+                    >
+                        @csrf
+                        @method('DELETE')
+                        <button type="submit" class="pd-btn-danger-sm">
+                            Hapus Project
+                        </button>
+                    </form>
                 </div>
-
-                <span class="gallery-count">
-                    {{ $project->images->count() }} Foto
-                </span>
-
-            </div>
-
-            {{-- DAFTAR FOTO --}}
-            <div class="gallery-grid">
-
-                @forelse ($project->images as $image)
-
-                    <div class="gallery-card">
-
-                        <img
-                            src="{{ asset('storage/' . $image->image) }}"
-                            alt="{{ $image->caption ?? $project->title }}"
-                        >
-
-                    </div>
-
-                @empty
-
-                    <div class="gallery-empty">
-                        <span>▧</span>
-
-                        <h3>Belum Ada Foto</h3>
-
-                        <p>
-                            Dokumentasi project belum tersedia.
-                        </p>
-                    </div>
-
-                @endforelse
-
-            </div>
-
+            @endif
         </div>
 
-        @if (auth()->user()?->role === 'admin')
-            {{-- TOMBOL AKSI --}}
-            <div class="project-actions">
+        <div class="pd-card">
+            <p class="projects-label">PROJECT DETAIL</p>
+            <h1 class="pd-title">{{ $project->title }}</h1>
 
-                <a
-                    href="{{ route('projects.edit', $project->id) }}"
-                    class="edit-project-button"
-                >
-                    Edit Project
-                </a>
+            @if ($project->category || $project->project_date || $project->project_url || $project->repository_url)
+                <div class="pd-meta">
+                    @if ($project->category)
+                        <span class="pd-badge">{{ $project->category->name }}</span>
+                    @endif
 
-                <form
-                    action="{{ route('projects.destroy', $project->id) }}"
-                    method="POST"
-                    onsubmit="return confirm('Apakah Anda yakin ingin menghapus project ini?');"
-                >
-                    @csrf
-                    @method('DELETE')
+                    @if ($project->project_date)
+                        <span class="pd-meta-text">{{ \Carbon\Carbon::parse($project->project_date)->format('d M Y') }}</span>
+                    @endif
 
-                    <button type="submit" class="delete-project-button">
-                        Hapus Project
-                    </button>
-                </form>
+                    @if ($project->project_url)
+                        <a href="{{ $project->project_url }}" target="_blank" rel="noopener noreferrer" class="pd-link">
+                            Lihat Demo ↗
+                        </a>
+                    @endif
 
+                    @if ($project->repository_url)
+                        <a href="{{ $project->repository_url }}" target="_blank" rel="noopener noreferrer" class="pd-link">
+                            GitHub ↗
+                        </a>
+                    @endif
+                </div>
+            @endif
+
+            @if ($project->thumbnail)
+                <div class="pd-thumbnail">
+                    <img src="{{ asset('storage/' . $project->thumbnail) }}" alt="Thumbnail {{ $project->title }}">
+                </div>
+            @else
+                <div class="pd-thumbnail-empty">
+                    Tanpa gambar
+                </div>
+            @endif
+
+            <div class="pd-section">
+                <h2>Deskripsi</h2>
+                <p>{{ $project->description }}</p>
             </div>
-        @endif
+
+            @if ($project->skills->isNotEmpty() || $project->technologies->isNotEmpty())
+                <div class="pd-section">
+                    <h2>Teknologi &amp; Skill</h2>
+                    <div class="pd-tags">
+                        @foreach ($project->skills as $skill)
+                            <span class="pd-tag">{{ $skill->name }}</span>
+                        @endforeach
+                        @foreach ($project->technologies as $tech)
+                            <span class="pd-tag">{{ $tech->name }}</span>
+                        @endforeach
+                    </div>
+                </div>
+            @endif
+        </div>
+
+        <div class="pd-card">
+            <div class="pd-gallery-header">
+                <h2>Gallery Foto</h2>
+                <span class="pd-badge">{{ $project->images->count() }} Foto</span>
+            </div>
+
+            @if ($project->images->isNotEmpty())
+                <div class="pd-gallery-grid">
+                    @foreach ($project->images as $image)
+                        <figure class="pd-gallery-item">
+                            <img src="{{ asset('storage/' . $image->image) }}" alt="{{ $image->caption ?? $project->title }}">
+                            @if ($image->caption)
+                                <figcaption>{{ $image->caption }}</figcaption>
+                            @endif
+                        </figure>
+                    @endforeach
+                </div>
+            @else
+                <p class="pd-gallery-empty">Belum ada foto gallery.</p>
+            @endif
+        </div>
 
     </div>
-
 </div>
 
 @endsection

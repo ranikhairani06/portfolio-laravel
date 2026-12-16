@@ -4,7 +4,7 @@
 
 <div class="container" style="max-width: 650px; margin: 55px auto; padding: 0 20px;">
 
-    <div style="background: white; padding: 35px; border-radius: 16px; border: 1px solid #f5dce9;">
+    <div style="background: white; padding: 22px; border-radius: 6px; border: 1px solid #d5e0d1;">
 
         <h1 style="color: #354052; margin-bottom: 10px;">Edit Pengalaman</h1>
         <p style="color: #718096; margin-bottom: 30px;">Perbarui data pengalaman yang tampil di halaman About.</p>
@@ -22,7 +22,7 @@
                     value="{{ old('title', $experience->title) }}"
                     required
                     maxlength="150"
-                    style="width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 8px;"
+                    style="width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 6px;"
                 >
                 @error('title')
                     <small style="color: red;">{{ $message }}</small>
@@ -38,7 +38,7 @@
                     value="{{ old('organization', $experience->organization) }}"
                     required
                     maxlength="150"
-                    style="width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 8px;"
+                    style="width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 6px;"
                 >
                 @error('organization')
                     <small style="color: red;">{{ $message }}</small>
@@ -53,7 +53,7 @@
                     id="period"
                     value="{{ old('period', $experience->period) }}"
                     maxlength="100"
-                    style="width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 8px;"
+                    style="width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 6px;"
                 >
                 @error('period')
                     <small style="color: red;">{{ $message }}</small>
@@ -66,7 +66,7 @@
                     name="description"
                     id="description"
                     rows="4"
-                    style="width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 8px;"
+                    style="width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 6px;"
                 >{{ old('description', $experience->description) }}</textarea>
                 @error('description')
                     <small style="color: red;">{{ $message }}</small>
@@ -80,7 +80,7 @@
                     name="sort_order"
                     id="sort_order"
                     value="{{ old('sort_order', $experience->sort_order) }}"
-                    style="width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 8px;"
+                    style="width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 6px;"
                 >
                 @error('sort_order')
                     <small style="color: red;">{{ $message }}</small>
@@ -94,7 +94,7 @@
 
                 <button
                     type="submit"
-                    style="padding: 12px 22px; border: none; border-radius: 8px; background: #d14b8f; color: white; cursor: pointer;"
+                    style="padding: 12px 22px; border: none; border-radius: 6px; background: #4a6741; color: white; cursor: pointer;"
                 >
                     Simpan Perubahan
                 </button>

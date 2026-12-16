@@ -16,7 +16,7 @@
     }
 
     .profile-heading small {
-        color: #e64b91;
+        color: #4a6741;
         font-weight: bold;
         letter-spacing: 3px;
     }
@@ -32,9 +32,9 @@
 
     .profile-card {
         background: white;
-        border: 1px solid #f3dce8;
-        border-radius: 22px;
-        padding: 35px;
+        border: 1px solid #d5e0d1;
+        border-radius: 6px;
+        padding: 22px;
         box-shadow: 0 10px 35px rgba(40, 50, 70, .04);
     }
 
@@ -44,14 +44,14 @@
         gap: 20px;
         margin-bottom: 30px;
         padding-bottom: 25px;
-        border-bottom: 1px solid #f3dce8;
+        border-bottom: 1px solid #d5e0d1;
     }
 
     .profile-avatar {
         width: 75px;
         height: 75px;
         border-radius: 50%;
-        background: linear-gradient(135deg, #f5a4ca, #b7e9c9);
+        background: #4a6741;
         display: flex;
         align-items: center;
         justify-content: center;
@@ -76,9 +76,9 @@
     }
 
     .info-item {
-        background: #fff8fb;
-        border: 1px solid #f5e3ed;
-        border-radius: 14px;
+        background: #f4f7f2;
+        border: 1px solid #d5e0d1;
+        border-radius: 6px;
         padding: 20px;
     }
 
@@ -96,18 +96,18 @@
 
     .role-badge {
         display: inline-block;
-        background: #e8f9ef;
-        color: #20985a;
+        background: #e6efe3;
+        color: #4a6741;
         padding: 6px 14px;
-        border-radius: 20px;
+        border-radius: 6px;
         font-size: 13px;
     }
 
     .profile-note {
         margin-top: 25px;
         padding: 18px;
-        background: #f5fbf7;
-        border-radius: 12px;
+        background: #f4f7f2;
+        border-radius: 6px;
         color: #68758b;
         font-size: 14px;
     }
@@ -130,9 +130,8 @@
 <div class="profile-page">
 
     <div class="profile-heading">
-        <small>ACCOUNT INFORMATION</small>
+        <small>AKUN</small>
         <h1>Profil Saya</h1>
-        <p>Informasi akun yang sedang digunakan pada MyPortfolio.</p>
     </div>
 
     <div class="profile-card">
@@ -173,14 +172,9 @@
 
             <div class="info-item">
                 <span>Status Akun</span>
-                <strong style="color: #20985a;">Aktif</strong>
+                <strong style="color: #4a6741;">Aktif</strong>
             </div>
 
-        </div>
-
-        <div class="profile-note">
-            Halaman ini menampilkan informasi akun pengguna yang
-            sedang login ke dalam website MyPortfolio.
         </div>
 
     </div>

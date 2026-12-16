@@ -9,7 +9,6 @@ use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\ProjectController;
 use App\Http\Controllers\ProjectGalleryController;
 use App\Http\Controllers\SkillController;
-use App\Models\Project;
 use Illuminate\Support\Facades\Route;
 
 // ==================================================
@@ -135,21 +134,6 @@ Route::middleware('auth')->group(function () {
 
     Route::delete('/profile', [ProfileController::class, 'destroy'])
         ->name('profile.destroy');
-
-});
-
-// ==================================================
-// DASHBOARD ADMIN LAMA
-// ==================================================
-
-Route::middleware(['auth', 'admin'])->group(function () {
-
-    Route::get('/admin', function () {
-        return view('admin.dashboard', [
-            'totalProjects' => Project::count(),
-            'adminName' => auth()->user()->name,
-        ]);
-    })->name('admin.dashboard');
 
 });
 

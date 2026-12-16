@@ -7,19 +7,19 @@
 
         <ul class="nav-links">
             <li>
-                <a href="{{ route('home') }}">Home</a>
+                <a href="{{ route('home') }}" class="{{ request()->routeIs('home') ? 'is-active' : '' }}">Home</a>
             </li>
 
             <li>
-                <a href="{{ route('about') }}">About</a>
+                <a href="{{ route('about') }}" class="{{ request()->routeIs('about') ? 'is-active' : '' }}">About</a>
             </li>
 
             <li>
-                <a href="{{ route('education') }}">Education</a>
+                <a href="{{ route('education') }}" class="{{ request()->routeIs('education') ? 'is-active' : '' }}">Education</a>
             </li>
 
             <li>
-                <a href="{{ route('projects.index') }}">Projects</a>
+                <a href="{{ route('projects.index') }}" class="{{ request()->routeIs('projects.*') ? 'is-active' : '' }}">Projects</a>
             </li>
         </ul>
         <div class="nav-auth">

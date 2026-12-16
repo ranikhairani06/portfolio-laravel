@@ -20,7 +20,7 @@
                 id="title"
                 name="title"
                 value="{{ old('title') }}"
-                style="width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 8px;"
+                style="width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 6px;"
                 required
             >
 
@@ -38,7 +38,7 @@
                 id="short_description"
                 name="short_description"
                 rows="3"
-                style="width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 8px;"
+                style="width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 6px;"
             >{{ old('short_description') }}</textarea>
 
             @error('short_description')
@@ -56,7 +56,7 @@
                 id="description"
                 name="description"
                 rows="6"
-                style="width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 8px;"
+                style="width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 6px;"
                 required
             >{{ old('description') }}</textarea>
 
@@ -75,7 +75,7 @@
                 id="project_date"
                 name="project_date"
                 value="{{ old('project_date') }}"
-                style="width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 8px;"
+                style="width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 6px;"
             >
 
             @error('project_date')
@@ -91,7 +91,7 @@
             <select
                 id="status"
                 name="status"
-                style="width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 8px;"
+                style="width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 6px;"
             >
                 <option value="draft" {{ old('status', 'draft') == 'draft' ? 'selected' : '' }}>
                     Draft
@@ -134,7 +134,7 @@
                 name="project_url"
                 value="{{ old('project_url') }}"
                 placeholder="https://contoh.com"
-                style="width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 8px;"
+                style="width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 6px;"
             >
 
             @error('project_url')
@@ -153,7 +153,7 @@
                 name="repository_url"
                 value="{{ old('repository_url') }}"
                 placeholder="https://github.com/username/project"
-                style="width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 8px;"
+                style="width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 6px;"
             >
 
             @error('repository_url')
@@ -170,7 +170,7 @@
             <select
                 id="category_id"
                 name="category_id"
-                style="width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 8px;"
+                style="width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 6px;"
             >
                 <option value="">-- Pilih Kategori --</option>
 
@@ -263,7 +263,7 @@
                 id="thumbnail"
                 name="thumbnail"
                 accept="image/jpeg,image/png,image/webp"
-                style="width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 8px;"
+                style="width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 6px;"
             >
 
             <small style="color: #777;">
@@ -280,7 +280,7 @@
         {{-- Tombol Simpan --}}
         <button
             type="submit"
-            style="padding: 12px 25px; border: none; border-radius: 8px; background: #d14b8f; color: white; cursor: pointer;"
+            style="padding: 12px 25px; border: none; border-radius: 6px; background: #4a6741; color: white; cursor: pointer;"
         >
             Simpan
         </button>

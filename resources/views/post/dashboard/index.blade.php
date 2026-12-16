@@ -14,7 +14,7 @@
     }
 
     .dashboard-heading span {
-        color: #e94b91;
+        color: #4a6741;
         font-weight: 700;
         letter-spacing: 3px;
         font-size: 13px;
@@ -40,9 +40,9 @@
 
     .stat-card {
         background: white;
-        border: 1px solid #f5dce9;
-        border-radius: 18px;
-        padding: 28px;
+        border: 1px solid #d5e0d1;
+        border-radius: 6px;
+        padding: 18px;
         box-shadow: 0 8px 25px rgba(0,0,0,0.04);
     }
 
@@ -66,9 +66,9 @@
 
     .dashboard-section {
         background: white;
-        border: 1px solid #f5dce9;
-        border-radius: 18px;
-        padding: 28px;
+        border: 1px solid #d5e0d1;
+        border-radius: 6px;
+        padding: 18px;
         box-shadow: 0 8px 25px rgba(0,0,0,0.03);
         margin-bottom: 30px;
     }
@@ -85,7 +85,7 @@
         justify-content: space-between;
         align-items: center;
         padding: 15px 0;
-        border-bottom: 1px solid #f5e8ef;
+        border-bottom: 1px solid #e2eae0;
         gap: 12px;
     }
 
@@ -100,10 +100,10 @@
     }
 
     .item-count {
-        background: #fff0f6;
-        color: #e94b91;
+        background: #eef4eb;
+        color: #4a6741;
         padding: 6px 13px;
-        border-radius: 20px;
+        border-radius: 6px;
         font-size: 13px;
         font-weight: 700;
         white-space: nowrap;
@@ -111,7 +111,7 @@
 
     .project-item {
         padding: 18px 0;
-        border-bottom: 1px solid #f5e8ef;
+        border-bottom: 1px solid #e2eae0;
         display: flex;
         justify-content: space-between;
         gap: 15px;
@@ -139,13 +139,13 @@
     }
 
     .dashboard-link {
-        color: #e94b91;
+        color: #4a6741;
         font-weight: 600;
         text-decoration: none;
     }
 
     .dashboard-link:hover {
-        color: #c92e75;
+        color: #3b5334;
     }
 
     .skill-actions {
@@ -155,7 +155,7 @@
     }
 
     .skill-edit {
-        color: #e94b91;
+        color: #4a6741;
         font-size: 13px;
         font-weight: 600;
         text-decoration: none;
@@ -163,32 +163,32 @@
     }
 
     .skill-edit:hover {
-        color: #c92e75;
+        color: #3b5334;
     }
 
     .project-category {
         display: inline-block;
-        background: #fff0f6;
-        color: #d94387;
+        background: #eef4eb;
+        color: #4a6741;
         padding: 5px 11px;
-        border-radius: 20px;
+        border-radius: 6px;
         font-size: 12px;
         margin-top: 5px;
     }
 
     .dashboard-alert {
-        background: #fff0f6;
-        border: 1px solid #f5c2d9;
-        color: #b82d6b;
+        background: #eef4eb;
+        border: 1px solid #c3d3bd;
+        color: #3b5334;
         padding: 14px 18px;
-        border-radius: 14px;
+        border-radius: 6px;
         margin-bottom: 24px;
         font-weight: 600;
     }
 
     .cache-badge-active {
-        background: #e6f9f0;
-        color: #15803d;
+        background: #e6efe3;
+        color: #3b5334;
     }
 
     .cache-badge-empty {
@@ -206,10 +206,10 @@
     }
 
     .cache-clear-button {
-        background: #e94b91;
+        background: #4a6741;
         color: white;
         border: none;
-        border-radius: 10px;
+        border-radius: 6px;
         padding: 10px 18px;
         font-size: 14px;
         font-weight: 600;
@@ -217,7 +217,7 @@
     }
 
     .cache-clear-button:hover {
-        background: #c92e75;
+        background: #3b5334;
     }
 
     @media (max-width: 700px) {

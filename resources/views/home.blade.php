@@ -2,46 +2,35 @@
 @section('title', 'Home')
 @section('content')
 
+<div class="home-page">
+
 <section class="hero">
-
     <div class="hero-content">
+        <span class="hero-eyebrow">PORTOFOLIO</span>
 
-        <span class="hero-badge">
-            👋 Welcome to my portfolio
-        </span>
-
-        <h1>
-            Halo, Saya <br>
-            <span class="gradient-text">Rani</span>
-        </h1>
+        <h1>Halo, Selamat Datang</h1>
 
         <p>
-            Saya sedang belajar web development dan membangun
-            berbagai project menggunakan Laravel, PHP, dan teknologi web lainnya.
+            Web developer yang fokus membangun aplikasi web menggunakan Laravel, PHP, dan teknologi modern.
         </p>
 
         <div class="hero-buttons">
-
-            <a href="{{ route('projects.index') }}">
-            Lihat Project →
+            <a href="{{ route('projects.index') }}" class="btn-primary">
+                Lihat Project →
             </a>
 
             <a href="{{ route('about') }}" class="btn-secondary">
                 Tentang Saya
             </a>
-
         </div>
-
     </div>
-
 </section>
 
 {{-- Bagian Project Unggulan dari cache portfolio.featured --}}
 <section class="page">
-
     <div class="page-header">
-        <h1>Project <span class="gradient-text">Unggulan</span></h1>
-        <p>Beberapa project pilihan terbaik.</p>
+        <span class="page-eyebrow">PILIHAN</span>
+        <h1>Project Unggulan</h1>
     </div>
 
     @if ($featured->isNotEmpty())
@@ -68,24 +57,23 @@
         </div>
     @else
         <div class="empty-project">
-            <p>Belum ada project unggulan.</p>
+            <h3>Belum ada project unggulan</h3>
+            <p>Project pilihan akan tampil di sini.</p>
         </div>
     @endif
-
 </section>
 
 {{-- Bagian Skills dari cache portfolio.skills --}}
 <section class="page">
-
     <div class="page-header">
-        <h1>My <span class="gradient-text">Skills</span></h1>
-        <p>Keahlian yang saya pelajari dan gunakan.</p>
+        <span class="page-eyebrow">KEAHLIAN</span>
+        <h1>Skills</h1>
     </div>
 
     @if ($skills->isNotEmpty())
-        <div class="hero-buttons">
+        <div class="skill-tags">
             @foreach ($skills as $skill)
-                <span class="hero-badge">{{ $skill->name }}</span>
+                <span class="skill-tag">{{ $skill->name }}</span>
             @endforeach
         </div>
     @else
@@ -93,7 +81,8 @@
             <p>Belum ada skill yang ditambahkan.</p>
         </div>
     @endif
-
 </section>
+
+</div>
 
 @endsection

@@ -5,11 +5,10 @@
     <div class="contact-container">
 
         <div class="contact-header">
-            <span class="contact-label">GET IN TOUCH</span>
-            <h1>Contact Me</h1>
+            <span class="contact-label">KONTAK</span>
+            <h1>Hubungi Saya</h1>
             <p>
-                Punya pertanyaan atau ingin bekerja sama?
-                Kirim pesan melalui formulir berikut.
+                Ada pertanyaan atau mau ngobrol soal project? Kirim pesan di bawah ini.
             </p>
         </div>
 

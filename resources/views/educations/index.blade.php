@@ -4,7 +4,7 @@
 
 <div class="container" style="max-width: 900px; margin: 55px auto; padding: 0 20px;">
 
-    <div style="background: white; padding: 35px; border-radius: 16px; border: 1px solid #f5dce9;">
+    <div style="background: white; padding: 22px; border-radius: 6px; border: 1px solid #d5e0d1;">
 
         <div style="display: flex; justify-content: space-between; align-items: center; gap: 15px; margin-bottom: 24px; flex-wrap: wrap;">
             <div>
@@ -19,7 +19,7 @@
 
                 <a
                     href="{{ route('educations.create') }}"
-                    style="padding: 10px 18px; border-radius: 8px; background: #d14b8f; color: white; text-decoration: none; font-weight: 600;"
+                    style="padding: 10px 18px; border-radius: 6px; background: #4a6741; color: white; text-decoration: none; font-weight: 600;"
                 >
                     + Tambah Pendidikan
                 </a>
@@ -27,15 +27,15 @@
         </div>
 
         @if (session('success'))
-            <div style="background: #e8f8ee; color: #21834b; padding: 12px 16px; border-radius: 8px; margin-bottom: 20px;">
+            <div data-flash-message style="background: #e6efe3; color: #3b5334; padding: 12px 16px; border-radius: 6px; margin-bottom: 20px;">
                 {{ session('success') }}
             </div>
         @endif
 
         @forelse ($educations as $education)
-            <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; padding: 18px 0; border-bottom: 1px solid #f5e8ef;">
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; padding: 18px 0; border-bottom: 1px solid #e2eae0;">
                 <div>
-                    <small style="color: #e94b91; font-weight: 600;">{{ $education->label }}</small>
+                    <small style="color: #4a6741; font-weight: 600;">{{ $education->label }}</small>
                     <div>
                         <strong style="color: #354052; font-size: 16px;">{{ $education->level }}</strong>
                     </div>
@@ -56,7 +56,7 @@
                 <div style="display: flex; align-items: center; gap: 12px; white-space: nowrap;">
                     <a
                         href="{{ route('educations.edit', $education) }}"
-                        style="color: #e94b91; font-weight: 600; text-decoration: none;"
+                        style="color: #4a6741; font-weight: 600; text-decoration: none;"
                     >
                         Edit
                     </a>

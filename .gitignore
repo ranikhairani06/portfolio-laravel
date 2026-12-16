@@ -5,9 +5,12 @@
 .env.production
 .phpactor.json
 .phpunit.result.cache
+/.agents
+/.claude
 /.codex
 /.cursor/
 /.idea
+/.mcp.json
 /.nova
 /.phpunit.cache
 /.vscode
@@ -19,9 +22,11 @@
 /public/hot
 /public/storage
 /storage/*.key
+/storage/debugbar
 /storage/pail
 /vendor
 _ide_helper.php
 Homestead.json
 Homestead.yaml
+postcss.config.js.bak
 Thumbs.db

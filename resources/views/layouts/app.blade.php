@@ -15,22 +15,26 @@
         @vite(['resources/css/app.css', 'resources/js/app.js'])
     </head>
     <body class="font-sans antialiased">
-        <div class="min-h-screen">
+        <div class="app-shell">
             @include('partials.navbar')
 
             <!-- Page Heading -->
             @isset($header)
-                <header class="bg-white shadow">
-                    <div class="max-w-7xl mx-auto py-6 px-4 sm:px-6 lg:px-8">
+                <header class="bg-white border-b border-gray-200">
+                    <div class="max-w-7xl mx-auto py-5 px-4 sm:px-6 lg:px-8">
                         {{ $header }}
                     </div>
                 </header>
             @endisset
 
             <!-- Page Content -->
-            <main>
-               @yield('content')
+            <main class="app-main">
+                @yield('content')
             </main>
+
+            <footer class="site-footer">
+                © {{ date('Y') }} MyPortfolio. All rights reserved.
+            </footer>
         </div>
     </body>
 </html>
