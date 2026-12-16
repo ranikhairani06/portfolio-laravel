@@ -1,58 +1,262 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Portfolio Laravel — Praktikum Pemrograman Web Lanjut
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Aplikasi web **Portfolio & Katalog Project** berbasis Laravel yang dilengkapi halaman publik (pencarian, filter kategori/teknologi, detail & galeri project, form kontak), panel admin terproteksi autentikasi & role, REST API dengan Rate Limiting, Cache, Queue Worker, Feature Test, serta konfigurasi deployment menggunakan Docker Compose.
 
-## About Laravel
+## Identitas
+- **NIM:** `25/568302/SV/27426`
+- **Mata Kuliah:** Praktikum Pemrograman Web Lanjut (SVPL214305)
+- **Repository GitLab:** `https://gitlab.com/ppw21/portfolio-laravel`
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+---
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## Fitur Utama
+- **Halaman Publik:** Beranda (dengan cache), daftar project dengan pencarian, filter kategori, sorting & pagination, halaman detail project beserta galeri gambar, halaman profil/tentang, pengalaman, pendidikan, dan form kontak.
+- **Panel Admin (`/post/*` & manajemen project):** Proteksi middleware `auth` & role `admin`, dashboard ringkasan, CRUD project, upload thumbnail & galeri (hapus file lama otomatis saat diganti), soft delete & trash, manajemen skill, pengalaman, pendidikan, serta kotak masuk pesan kontak.
+- **REST API & Rate Limiting:** Endpoint JSON konsisten menggunakan API Resource (`60 req/menit` untuk API, `3 req/menit` untuk `POST /contact`).
+- **Cache & Queue:** Caching pada data halaman publik (dengan invalidasi `Cache::forget`) dan pemrosesan notifikasi form kontak secara asinkron menggunakan database queue (`QUEUE_CONNECTION=database`).
+- **Automated Testing:** 43 Feature & Unit Test lulus (`php artisan test`) menggunakan SQLite `:memory:`.
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+---
 
-## Learning Laravel
+## Entity Relationship Diagram (ERD)
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+```mermaid
+erDiagram
+    users {
+        bigint id PK
+        string name
+        string email UK
+        string password
+        string role
+        timestamp created_at
+        timestamp updated_at
+    }
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+    categories {
+        bigint id PK
+        string name
+        string slug UK
+        timestamp created_at
+        timestamp updated_at
+    }
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+    projects {
+        bigint id PK
+        bigint category_id FK
+        string title
+        string slug UK
+        string short_description
+        text description
+        string thumbnail
+        string status
+        date project_date
+        boolean is_featured
+        string project_url
+        string repository_url
+        timestamp deleted_at
+        timestamp created_at
+        timestamp updated_at
+    }
 
-## Agentic Development
+    project_images {
+        bigint id PK
+        bigint project_id FK
+        string image
+        string caption
+        int sort_order
+        timestamp created_at
+        timestamp updated_at
+    }
 
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+    skills {
+        bigint id PK
+        string name
+        string slug UK
+        timestamp created_at
+        timestamp updated_at
+    }
 
-```bash
-composer require laravel/boost --dev
+    project_skill {
+        bigint project_id FK
+        bigint skill_id FK
+        timestamp created_at
+        timestamp updated_at
+    }
 
-php artisan boost:install
+    technologies {
+        bigint id PK
+        string name
+        string slug UK
+        timestamp created_at
+        timestamp updated_at
+    }
+
+    project_technology {
+        bigint project_id FK
+        bigint technology_id FK
+    }
+
+    contacts {
+        bigint id PK
+        string name
+        string email
+        string subject
+        text message
+        boolean is_read
+        timestamp created_at
+        timestamp updated_at
+    }
+
+    experiences {
+        bigint id PK
+        string title
+        string organization
+        string period
+        text description
+        int sort_order
+        timestamp created_at
+        timestamp updated_at
+    }
+
+    educations {
+        bigint id PK
+        string label
+        string level
+        string institution
+        string period
+        text description
+        int sort_order
+        timestamp created_at
+        timestamp updated_at
+    }
+
+    categories ||--o{ projects : "has many"
+    projects ||--o{ project_images : "has many"
+    projects ||--o{ project_skill : "belongs to many"
+    skills ||--o{ project_skill : "belongs to many"
+    projects ||--o{ project_technology : "belongs to many"
+    technologies ||--o{ project_technology : "belongs to many"
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+---
 
-## Contributing
+## Cara Instalasi Lokal
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+1. **Clone repository:**
+   ```bash
+   git clone git@gitlab.com:ppw21/portfolio-laravel.git
+   cd portfolio-laravel
+   ```
 
-## Code of Conduct
+2. **Install dependency PHP dan Node.js:**
+   ```bash
+   composer install
+   npm install
+   npm run build
+   ```
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+3. **Salin dan konfigurasi `.env`:**
+   ```bash
+   cp .env.example .env
+   php artisan key:generate
+   ```
+   Sesuaikan koneksi database MySQL/MariaDB dan pastikan:
+   ```env
+   QUEUE_CONNECTION=database
+   ```
 
-## Security Vulnerabilities
+4. **Jalankan migrasi, seeder, dan storage link:**
+   ```bash
+   php artisan migrate:fresh --seed
+   php artisan storage:link
+   ```
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+5. **Jalankan aplikasi dan queue worker (di terminal terpisah):**
+   ```bash
+   php artisan serve
+   php artisan queue:work
+   ```
 
-## License
+6. **Jalankan Feature Test:**
+   ```bash
+   php artisan test
+   ```
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+---
+
+## Akun Contoh (Hasil Seeder Lokal)
+
+| Role | Email | Password |
+| :--- | :--- | :--- |
+| **Admin** | `admin@example.com` | `password123` |
+| **User** | `test@example.com` | `password123` |
+
+> **Catatan Production:** Di server production, buat akun admin baru dengan password kuat melalui `php artisan tinker` dan jangan gunakan password contoh di atas.
+
+---
+
+## Daftar Endpoint API
+
+Semua endpoint di bawah ini mengembalikan JSON dan dilindungi rate limit `throttle:portfolio-api` (**60 request/menit** per IP, respons `429 Too Many Requests` jika melebihi batas).
+
+| Method | Endpoint | Deskripsi | Query Parameter |
+| :--- | :--- | :--- | :--- |
+| `GET` | `/api/projects` | Daftar project berstatus `published` | `search`, `category` (slug) |
+| `GET` | `/api/projects/{slug}` | Detail satu project berdasarkan `slug` (`404` jika tidak ditemukan) | — |
+| `GET` | `/api/categories` | Daftar kategori beserta jumlah project (`projects_count`) | — |
+| `GET` | `/api/technologies` | Daftar teknologi yang digunakan pada project | — |
+
+Form kontak publik (`POST /contact`) dilindungi rate limit **3 request/menit** per IP.
+
+---
+
+## Catatan Deployment (Docker Compose)
+
+Aplikasi di-deploy menggunakan **Docker Compose** (`Dockerfile`, `.dockerignore`, `docker-compose.yml`) dengan 3 service container:
+- **`app`**: Apache + PHP 8.5 + Laravel (document root `public/`, aset Vite dibuild pada tahap multi-stage `node:22-alpine`).
+- **`queue`**: Menjalankan worker `php artisan queue:work --sleep=3 --tries=3 --max-time=3600` dengan `restart: unless-stopped`.
+- **`db`**: MariaDB 11.4 dengan volume persisten `db-data` (hanya diakses internal oleh `app` dan `queue`).
+
+### Langkah Deploy di Server
+1. Clone repository ke server dengan Deploy Key (read-only), lalu buat `.env` production:
+   ```env
+   APP_ENV=production
+   APP_KEY=base64:ISI_DARI_KEY_GENERATE_SHOW
+   APP_DEBUG=false
+   APP_URL=http://IP-SERVER:PORT
+
+   DB_CONNECTION=mariadb
+   DB_HOST=db
+   DB_PORT=3306
+   DB_DATABASE=portfolio_db
+   DB_USERNAME=portfolio_user
+   DB_PASSWORD=PasswordKuatDatabase
+   DB_ROOT_PASSWORD=PasswordKuatRoot
+
+   SESSION_DRIVER=database
+   CACHE_STORE=database
+   QUEUE_CONNECTION=database
+   ```
+2. Build dan jalankan semua container:
+   ```bash
+   docker compose up -d --build
+   docker compose ps
+   ```
+3. Jalankan migrasi & optimasi cache di dalam container `app`:
+   ```bash
+   docker compose exec -u www-data app php artisan migrate --force
+   docker compose exec -u www-data app php artisan optimize
+   ```
+4. Untuk **deploy ulang** setelah ada update kode:
+   ```bash
+   git pull
+   docker compose up -d --build
+   docker compose exec -u www-data app php artisan migrate --force
+   docker compose exec -u www-data app php artisan optimize
+   docker image prune -f
+   ```
+
+---
+
+## Video UAS
+- Video demo & bedah kode: `<tambahkan-link-video-di-sini>`
