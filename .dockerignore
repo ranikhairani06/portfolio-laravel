@@ -1,0 +1,11 @@
+.git
+.env
+.agents
+.claude
+.mcp.json
+node_modules
+vendor
+public/build
+public/storage
+storage/logs/*.log
+storage/debugbar
