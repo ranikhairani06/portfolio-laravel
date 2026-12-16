@@ -2,8 +2,9 @@
 
 namespace Database\Seeders;
 
-use Illuminate\Database\Seeder;
 use App\Models\Skill;
+use Illuminate\Database\Seeder;
+use Illuminate\Support\Str;
 
 class SkillSeeder extends Seeder
 {
@@ -25,9 +26,10 @@ class SkillSeeder extends Seeder
         ];
 
         foreach ($skills as $skill) {
-            Skill::firstOrCreate([
-                'name' => $skill,
-            ]);
+            Skill::firstOrCreate(
+                ['slug' => Str::slug($skill)],
+                ['name' => $skill]
+            );
         }
     }
 }

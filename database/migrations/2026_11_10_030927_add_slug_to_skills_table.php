@@ -9,7 +9,7 @@ return new class extends Migration
     public function up(): void
     {
         Schema::table('skills', function (Blueprint $table) {
-            $table->unique('slug');
+            $table->string('slug')->nullable()->unique()->after('name');
         });
     }
 
@@ -17,6 +17,7 @@ return new class extends Migration
     {
         Schema::table('skills', function (Blueprint $table) {
             $table->dropUnique(['slug']);
+            $table->dropColumn('slug');
         });
     }
 };
