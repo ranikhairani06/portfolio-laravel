@@ -4,7 +4,7 @@ services:
   app:
     build: .
     ports:
-      - "8025:80" # PORT-SERVER:PORT-CONTAINER
+      - "8019:80" # PORT-SERVER:PORT-CONTAINER
     volumes:
       - ./.env:/var/www/html/.env
       - storage-data:/var/www/html/storage
