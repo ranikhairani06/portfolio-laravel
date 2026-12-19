@@ -259,4 +259,4 @@ Aplikasi di-deploy menggunakan **Docker Compose** (`Dockerfile`, `.dockerignore`
 ---
 
 ## Video UAS
-- Video demo & bedah kode: `<tambahkan-link-video-di-sini>`
+- Video demo & bedah kode: https://youtu.be/TErc_YWBhOw
